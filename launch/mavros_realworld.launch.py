@@ -81,7 +81,16 @@ def generate_launch_description():
             namespace='',
             executable='static_transform_publisher',
             name='fcu_to_garmin',
-            arguments=['0.0', '0.0', '-0.05', '0', '1.57', '0', uav_name + '/fcu', 'garmin'],
+            arguments=[
+                '--x', '0.0',
+                '--y', '0.0',
+                '--z', '-0.05',
+                '--yaw', '0',
+                '--pitch', '1.57',
+                '--roll', '0',
+                '--frame-id', uav_name + '/fcu',
+                '--child-frame-id', 'garmin',
+            ],
         )
     )
 
