@@ -20,6 +20,9 @@ from launch.substitutions import (
 )
 
 from ament_index_python.packages import get_package_share_directory
+from mrs_lib import component_container
+
+container_executable, container_arguments = component_container('events-cbg')
 
 def generate_launch_description():
 
@@ -94,7 +97,8 @@ def generate_launch_description():
         # the events/callback-group variant is required for the hw API manager's
         # callback groups to be driven; with the plain component_container the
         # plugin's subscriptions starve (matches mrs_uav_px4_api)
-        executable='component_container_events_cbg',
+        executable=container_executable,
+        arguments=container_arguments,
         output='screen',
         # prefix='debug_roslaunch ' + os.ttyname(sys.stdout.fileno()),
 
